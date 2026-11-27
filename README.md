@@ -12,7 +12,7 @@
 
 [Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
-Unofficial snap packaging for [witr](https://github.com/pranshuparmar/witr).
+Unofficial snap packaging for [witr](https://github.com/pranshuparmar/witr), a command-line tool that traces a process back to the service or shell that started it.
 
 </div>
 
