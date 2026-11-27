@@ -1,0 +1,50 @@
+name: witr
+base: core26
+version: '0.3.4'
+title: witr
+summary: Trace a running process to the service or shell that started it
+description: |
+  witr inspects process ancestry and displays the chain of parents and
+  services behind a running process. Look up processes by name or PID,
+  with terminal and structured output.
+license: Apache-2.0
+grade: stable
+confinement: strict
+website: https://pranshuparmar.github.io/witr/
+source-code:
+  - https://github.com/pranshuparmar/witr
+  - https://github.com/sidalit/witr-snap
+issues:
+  - https://github.com/pranshuparmar/witr/issues
+  - https://github.com/sidalit/witr-snap/issues
+contact: https://github.com/sidalit/witr-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  witr:
+    command: bin/witr
+    plugs:
+      - system-observe
+      - network-observe
+
+parts:
+  witr:
+    plugin: go
+    source: https://github.com/pranshuparmar/witr.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    build-snaps:
+      - go/1.27/stable
+    build-environment:
+      - CGO_ENABLED: '0'
+    override-build: |
+      install -d "$CRAFT_PART_INSTALL/bin"
+      version_package=github.com/pranshuparmar/witr/internal/version
+      commit=$(git rev-parse --short HEAD)
+      go build -mod=vendor -trimpath \
+        -ldflags "-s -w -X $version_package.Version=$SNAPCRAFT_PROJECT_VERSION -X $version_package.Commit=$commit" \
+        -o "$CRAFT_PART_INSTALL/bin/witr" ./cmd/witr
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/share/doc/witr/LICENSE"
